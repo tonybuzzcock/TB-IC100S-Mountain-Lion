@@ -30,7 +30,9 @@ namespace
 
     // Power amp (AO3103/7). The board's feedback network is hard to read on the
     // scan, so its closed-loop gain is an estimate (see the README).
-    const double kPaGain     = 22.0;       // estimate: about 1 V rms at Power Amp In for full power
+    const double kPaGain     = 130.0;      // estimate, set by ear against the owner's IC100-S: fairly
+                                           // clean up to Volume 5, breaking up from 6 (Stage, 0.3 V guitar)
+    const double kPaBandwidth = 68000.0;   // Hz, the power amp's closed-loop bandwidth (kept as first voiced)
     const double kRailNoLoad = 48.0;       // V: 34-0-34 V winding, KBH06 bridge; "+/-47 V" on the drawing
     const double kRailC      = 5000.0e-6;  // reservoirs, 5000u 50 V each
     const double kRailRs     = 2.5;        // transformer + bridge source resistance (estimate)
@@ -281,7 +283,7 @@ void IC100SAmp::prepare (double sr)
         const double cs = 1.0 / (1.0 / 470.0e-9 + 1.0 / 0.22e-6);
         paInHP.setHighPass1 (fsOs, 1.0 / (2.0 * kPi * cs * 16000.0));
     }
-    paGbwLP.setLowPass1 (fsOs, kGbw741 / kPaGain * 1.5);
+    paGbwLP.setLowPass1 (fsOs, kPaBandwidth);
     slewStep = kPaSlew * 1.0e6 / fsOs;
 
     // Loudspeaker cone breakup and cabinet (base rate, after the physical low

@@ -43,7 +43,7 @@ both. **Mains** off passes the dry signal (time-aligned). Every switch lights up
 
 | Constant | Value | Why |
 |---|---|---|
-| `kPaGain` | 22 | the power amp board's feedback network is hard to read on the scan; about 1 V rms at Power Amp In for full power |
+| `kPaGain` | 130 | the power amp board's feedback network is hard to read on the scan; set against the owner's IC100-S so the amp is fairly clean up to Volume 5 and breaks up from 6 (Stage, normal guitar) |
 | `kRailRs`, `kRailDrop`, `kIMax`, `kPaSlew` | 2.5 ohm, 3 V, 8 A, 2 V/us | supply source resistance, output stage losses, V-I limit, slew |
 | L1 | 3 uH | not marked |
 | Pot tapers | log for Bass/Treble/Volume (CCW end at the bottom); Presence/Brilliance log as a rheostat from the CW end | "LOG" and "A/LOG" on the drawing |
