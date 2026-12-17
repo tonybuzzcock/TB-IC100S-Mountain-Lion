@@ -14,7 +14,12 @@ Laid out like the IC100-S head's silver front panel:
 | Upper band | Channel 1: **Sustain, Presence, Treble, Bass, Volume** — Channel 2: **Brilliance, Treble, Bass, Volume** |
 |---|---|
 | Switch row | **Sustain** slide, **Ch 1 Input** Normal/Bright rocker, **Ch 1** on rocker, **Studio/Stage** slide, **Ch 2 Input** Normal/Bright rocker, **Ch 2** on rocker, red **Mains** rocker |
-| Plugin strip | **Speaker** (miked 2x12 or speaker terminals), **Input** ±12 dB, **Output** ±24 dB, 8 presets, readout |
+| Plugin strip | **Speaker** (miked 2x12 or speaker terminals), **Boost** 0 to +24 dB, **Input** ±12 dB, **Output** ±24 dB, 8 presets, readout |
+
+**Boost** is a clean boost before the amp for guitars recorded through a clean line input (a guitar
+through a mic preamp arrives 15-20 dB hotter). At 0 dB it is a straight wire; from about +6 dB it rounds
+off smoothly towards 1.5 V, inside the 4x oversampling, so hot settings stay free of harsh clipping and
+aliasing. Presets saved before Boost existed load with it at 0.
 
 The amp's two input jacks per channel are replaced by one input per channel with a
 Normal/Bright rocker, and each channel has an on switch so the guitar can feed Ch 1, Ch 2 or

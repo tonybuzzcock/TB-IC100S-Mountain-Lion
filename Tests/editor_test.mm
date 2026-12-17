@@ -151,12 +151,12 @@ int main (int argc, char** argv)
 
     // Each knob answers where it is drawn (dragged up from mid-travel)
     {
-        const int knobs[11] = { kSustain, kPresence, kCh1Treble, kCh1Bass, kCh1Volume,
-                                kBrilliance, kCh2Treble, kCh2Bass, kCh2Volume, kInput, kOutput };
-        const CGFloat kx[11] = { 170, 258, 346, 434, 522, 690, 778, 866, 954, 170, 250 };
-        const CGFloat ky[11] = { 92, 92, 92, 92, 92, 92, 92, 92, 92, 276, 276 };
+        const int knobs[12] = { kSustain, kPresence, kCh1Treble, kCh1Bass, kCh1Volume,
+                                kBrilliance, kCh2Treble, kCh2Bass, kCh2Volume, kBoost, kInput, kOutput };
+        const CGFloat kx[12] = { 170, 258, 346, 434, 522, 690, 778, 866, 954, 150, 230, 310 };
+        const CGFloat ky[12] = { 92, 92, 92, 92, 92, 92, 92, 92, 92, 276, 276, 276 };
         bool all = true;
-        for (int k = 0; k < 11; ++k)
+        for (int k = 0; k < 12; ++k)
         {
             e->setParameter (e, knobs[k], 0.5f);
             mouse (win, panel, NSLeftMouseDown,    NSMakePoint (kx[k], ky[k]));
@@ -165,7 +165,7 @@ int main (int argc, char** argv)
             if (! (e->getParameter (e, knobs[k]) > 0.55f)) { all = false; std::printf ("  knob %d did not turn\n", knobs[k]); }
             e->setParameter (e, knobs[k], kDefaults[knobs[k]]);
         }
-        check (all, "all eleven knobs turn");
+        check (all, "all twelve knobs turn");
     }
 
     // Rockers: press the top half for on, the bottom half for off
@@ -223,12 +223,12 @@ int main (int argc, char** argv)
     e->setParameter (e, kPresence, kDefaults[kPresence]);
 
     std::printf ("\nPresets\n");
-    #define SLOT(k) NSMakePoint (372.0 + (k) * 31.0 + 13.5, 277.0)
+    #define SLOT(k) NSMakePoint (452.0 + (k) * 31.0 + 13.5, 277.0)
     e->setParameter (e, kCh1Bass, 0.3f);
     e->setParameter (e, kSustainOn, 1.0f);
     pump (0.1);
-    mouse (win, panel, NSLeftMouseDown, NSMakePoint (337, 277));    // SAVE
-    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (337, 277));
+    mouse (win, panel, NSLeftMouseDown, NSMakePoint (417, 277));    // SAVE
+    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (417, 277));
     mouse (win, panel, NSLeftMouseDown, SLOT (2));                   // slot 3
     mouse (win, panel, NSLeftMouseUp,   SLOT (2));
     FILE* pf = std::fopen (presetFile.c_str(), "r");

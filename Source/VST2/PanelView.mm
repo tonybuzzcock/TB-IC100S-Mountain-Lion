@@ -8,7 +8,7 @@
 // input (a Normal/Bright rocker in place of the two jacks) and its On rocker,
 // the Studio/Stage slide switch, the same pair for Channel 2, and the red
 // mains rocker. Every switch lights up on its engaged side. A strip of plugin
-// controls runs along the bottom (Speaker, Input, Output, presets, readout).
+// controls runs along the bottom (Speaker, Boost, Input, Output, presets, readout).
 //
 // Cocoa, manual retain/release, and only APIs that exist in Mac OS X 10.8.5.
 // Everything is drawn in code; no image files.
@@ -72,16 +72,17 @@ const Ctl kCtls[] = {
     { kMains,      kCtlRocker, 1110, kSwitchY, 0, "MAINS",      "OFF", "ON", true },
     // Plugin strip
     { kSpeaker,    kCtlRocker,   60, 278, 0,  "SPEAKER", "OFF", "ON", false },
-    { kInput,      kCtlSmallKnob,170, 276, 15, "INPUT",   "-12", "+12", false },
-    { kOutput,     kCtlSmallKnob,250, 276, 15, "OUTPUT",  "-24", "+24", false },
+    { kBoost,      kCtlSmallKnob,150, 276, 15, "BOOST",   "0",   "+24", false },
+    { kInput,      kCtlSmallKnob,230, 276, 15, "INPUT",   "-12", "+12", false },
+    { kOutput,     kCtlSmallKnob,310, 276, 15, "OUTPUT",  "-24", "+24", false },
 };
 const int kNumCtls = (int) (sizeof (kCtls) / sizeof (kCtls[0]));
 
 // Preset section in the strip: a SAVE button and slots 1..8, then the readout
 const CGFloat kStripLabelY = 244.0;
-const NSRect kSaveRect = { { 312.0, 264.0 }, { 50.0, 26.0 } };
-const CGFloat kSlotX0 = 372.0, kSlotPitch = 31.0, kSlotW = 27.0, kSlotY = 264.0, kSlotH = 26.0;
-const NSRect kReadoutRect = { { 650.0, 252.0 }, { 530.0, 50.0 } };
+const NSRect kSaveRect = { { 392.0, 264.0 }, { 50.0, 26.0 } };
+const CGFloat kSlotX0 = 452.0, kSlotPitch = 31.0, kSlotW = 27.0, kSlotY = 264.0, kSlotH = 26.0;
+const NSRect kReadoutRect = { { 730.0, 252.0 }, { 450.0, 50.0 } };
 
 inline NSRect slotRect (int k) { return NSMakeRect (kSlotX0 + k * kSlotPitch, kSlotY, kSlotW, kSlotH); }
 
@@ -545,7 +546,7 @@ static CGFloat fitFontSize (const char* s, CGFloat size, CGFloat maxW)
         // Upper-case the value ("Bright" -> "BRIGHT")
         for (char* q = disp; *q; ++q) if (*q >= 'a' && *q <= 'z') *q = (char) (*q - 32);
         const int kind = kParamKind[readoutParam];
-        const char* unit = (kind == kDb12 || kind == kDb24) ? " dB" : "";
+        const char* unit = (kind == kDb12 || kind == kDb24 || kind == kBoostDb) ? " dB" : "";
         char text[96];
         std::snprintf (text, sizeof (text), "%s%s   %s%s", chan, name ? name : "", disp, unit);
         drawText (text, boldFont (fitFontSize (text, 16.0, NSWidth (kReadoutRect) - 16.0)), [NSColor blackColor], NSMidX (box), NSMidY (box));

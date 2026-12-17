@@ -86,7 +86,7 @@ int main (int argc, char** argv)
     std::printf ("\nIdentity\n");
     check (e->magic == kEffectMagic, "magic is 'VstP'");
     check (e->numInputs == 2 && e->numOutputs == 2, "stereo in/out");
-    check (e->numParams == tbic::kNumParams && tbic::kNumParams == 19, "19 parameters (16 panel + 3 plugin)");
+    check (e->numParams == tbic::kNumParams && tbic::kNumParams == 20, "20 parameters (16 panel + 4 plugin)");
     check ((e->flags & effFlagsCanReplacing) != 0, "processReplacing supported");
     check ((e->flags & effFlagsIsSynth) == 0, "not flagged as an instrument");
     check (e->initialDelay == hhic::IC100SAmp::latencySamples(), "reports oversampler latency");
@@ -105,9 +105,9 @@ int main (int argc, char** argv)
     call (e, effSetBlockSize, 0, 512);
 
     std::printf ("\nParameters\n");
-    const char* expectDisp[19] = { "5.0", "5.0", "5.0", "5.0", "5.0", "5.0", "5.0", "5.0", "5.0",
+    const char* expectDisp[20] = { "5.0", "5.0", "5.0", "5.0", "5.0", "5.0", "5.0", "5.0", "5.0",
                                    "Off", "Normal", "On", "Stage", "Normal", "Off", "On",
-                                   "On", "+0.0", "+0.0" };
+                                   "On", "+0.0", "+0.0", "+0.0" };
     for (int i = 0; i < tbic::kNumParams; ++i)
     {
         char name[64] = { 0 }, disp[64] = { 0 }, label[64] = { 0 };
